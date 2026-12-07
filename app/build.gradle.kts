@@ -51,7 +51,8 @@ dependencies {
     // Navigation Compose & ViewModel (MVVM)
     implementation("androidx.navigation:navigation-compose:2.10.2")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
-
+    // DataStore (menyimpan token JWT)
+    implementation("androidx.datastore:datastore-preferences:1.3.0")
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
