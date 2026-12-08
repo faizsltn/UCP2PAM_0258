@@ -270,3 +270,38 @@ fun TombolUtama(
         }
     }
 }
+
+/* ================= KOLOM INPUT MEMBULAT ================= */
+@Composable
+fun KolomInput(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    placeholder: String? = null,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    isPassword: Boolean = false,
+    enabled: Boolean = true,
+    trailingIcon: (@Composable () -> Unit)? = null   // ikon di kanan, misalnya kalender
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        placeholder = placeholder?.let { { Text(it) } },
+        trailingIcon = trailingIcon,
+        singleLine = true,
+        enabled = enabled,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+        visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
+        shape = RoundedCornerShape(16.dp),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = HijauUtama,
+            unfocusedBorderColor = GarisLembut,
+            focusedLabelColor = HijauUtama,
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White
+        ),
+        modifier = modifier.fillMaxWidth()
+    )
+}
