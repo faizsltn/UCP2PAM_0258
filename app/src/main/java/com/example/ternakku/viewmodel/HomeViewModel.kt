@@ -18,3 +18,15 @@ sealed interface StatusUiHewan {
     object Loading : StatusUiHewan
     object SesiHabis : StatusUiHewan   // token tidak valid / kadaluarsa (401 / 403)
 }
+
+class HomeViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel() {
+    // Berisi SEMUA hewan dari backend
+    var listHewan: StatusUiHewan by mutableStateOf(StatusUiHewan.Loading)
+        private set
+
+    // Teks di kolom pencarian
+    var kataKunci by mutableStateOf("")
+        private set
+
+    val username: String
+        get() = SesiLogin.username ?: ""
