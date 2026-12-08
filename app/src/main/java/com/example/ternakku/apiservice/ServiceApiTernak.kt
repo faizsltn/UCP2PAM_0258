@@ -34,3 +34,10 @@ interface ServiceApiTernak {
 
     @POST("hewan")
     suspend fun postHewan(@Body hewan: HewanRequest): Response<ResponseHewan>
+
+    @PUT("hewan/{id}")
+    suspend fun editSatuHewan(@Path("id") id: Int, @Body hewan: HewanRequest): Response<ResponseHewan>
+
+    @DELETE("hewan/{id}")
+    suspend fun hapusSatuHewan(@Path("id") id: Int): Response<ResponsePesan>
+}
