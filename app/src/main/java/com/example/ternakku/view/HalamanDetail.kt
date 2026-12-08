@@ -301,3 +301,40 @@ fun DialogKonfirmasiHapus(
         shape = RoundedCornerShape(24.dp)
     )
 }
+
+/* ================= FUNGSI BANTU TANGGAL ================= */
+
+// "2024-03-10" -> "10 Mar 2024"
+fun formatTanggal(tanggal: String?): String {
+    if (tanggal.isNullOrBlank()) return "-"
+    return try {
+        val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(tanggal)!!
+        SimpleDateFormat("d MMM yyyy", Locale.forLanguageTag("id-ID")).format(date)
+    } catch (e: Exception) {
+        tanggal
+    }
+}
+
+// Menghitung umur dari tanggal lahir, misalnya "1 th 9 bln"
+fun hitungUmur(tanggalLahir: String?): String {
+    if (tanggalLahir.isNullOrBlank()) return "-"
+    return try {
+        val lahir = Calendar.getInstance().apply {
+            time = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(tanggalLahir)!!
+        }
+        val sekarang = Calendar.getInstance()
+        var bulan = (sekarang.get(Calendar.YEAR) - lahir.get(Calendar.YEAR)) * 12 +
+                (sekarang.get(Calendar.MONTH) - lahir.get(Calendar.MONTH))
+        if (sekarang.get(Calendar.DAY_OF_MONTH) < lahir.get(Calendar.DAY_OF_MONTH)) bulan--
+
+        when {
+            bulan < 0 -> "-"
+            bulan == 0 -> "< 1 bln"
+            bulan < 12 -> "$bulan bln"
+            bulan % 12 == 0 -> "${bulan / 12} th"
+            else -> "${bulan / 12} th ${bulan % 12} bln"
+        }
+    } catch (e: Exception) {
+        "-"
+    }
+}
