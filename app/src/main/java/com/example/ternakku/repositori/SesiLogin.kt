@@ -7,3 +7,14 @@ object SesiLogin {
         private set
     var username: String? = null
         private set
+
+    fun simpan(token: String, username: String) {
+        this.token = token
+        this.username = username
+    }
+
+    fun hapus() {
+        token = null
+        username = null
+    }
+}
