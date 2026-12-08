@@ -464,3 +464,64 @@ fun InfoKecil(label: String, nilai: Int) {
         )
     }
 }
+
+/* Kartu hewan melebar: gambar hewan besar di kiri, informasi di kanan */
+@Composable
+fun KartuHewan(
+    hewan: DataHewan,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val umur = hitungUmur(hewan.tanggalLahir)
+
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(12.dp)
+        ) {
+            // Gambar hewan otomatis sesuai jenis
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(112.dp)
+                    .background(HijauMuda, RoundedCornerShape(20.dp))
+            ) {
+                Text(text = emojiHewan(hewan.jenis), fontSize = 60.sp)
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = hewan.nama,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = if (umur == "-") hewan.jenis else "${hewan.jenis} • umur $umur",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TeksAbu
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = formatRupiah(hewan.harga),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = HijauTua
+                )
+                Spacer(Modifier.height(8.dp))
+                ChipStatus(status = hewan.status)
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = TeksAbu
+            )
+        }
+    }
+}
