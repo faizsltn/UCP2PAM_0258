@@ -35,3 +35,11 @@ class EditViewModel(
             }
         }
     }
+
+    fun updateUiState(detailHewan: DetailHewan) {
+        uiStateHewan = UIStateHewan(
+            detailHewan = detailHewan,
+            isEntryValid = detailHewan.isValid()
+        )
+        pesanError = null
+    }
