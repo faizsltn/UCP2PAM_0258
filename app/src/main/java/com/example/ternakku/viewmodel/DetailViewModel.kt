@@ -47,3 +47,12 @@ class DetailViewModel(
             }
         }
     }
+
+    suspend fun hapusSatuHewan(): Boolean {
+        return try {
+            repositoryTernak.hapusSatuHewan(idHewan).isSuccessful
+        } catch (e: IOException) {
+            false
+        }
+    }
+}
