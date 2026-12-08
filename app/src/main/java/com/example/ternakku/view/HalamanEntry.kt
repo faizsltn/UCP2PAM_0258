@@ -246,3 +246,46 @@ fun FormInputHewan(
                 modifier = Modifier.padding(start = 8.dp)
             )
         }
+
+        KolomInput(
+            value = detailHewan.harga,
+            onValueChange = { input ->
+                onValueChange(detailHewan.copy(harga = input.filter { it.isDigit() }.take(9)))
+            },
+            label = "Harga (Rp)*",
+            placeholder = "contoh: 15000000",
+            keyboardType = KeyboardType.Number
+        )
+
+        Text(
+            text = "Status",
+            style = MaterialTheme.typography.labelLarge,
+            color = TeksAbu
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("tersedia" to "Tersedia", "terjual" to "Terjual").forEach { (nilai, label) ->
+                FilterChip(
+                    selected = detailHewan.status == nilai,
+                    onClick = { onValueChange(detailHewan.copy(status = nilai)) },
+                    label = { Text(label) },
+                    shape = RoundedCornerShape(50),
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = HijauMuda,
+                        selectedLabelColor = HijauTua
+                    )
+                )
+            }
+        }
+    }
+
+    if (tampilKalender) {
+        DialogKalender(
+            tanggalAwal = detailHewan.tanggalLahir,
+            onPilih = { tanggal ->
+                onValueChange(detailHewan.copy(tanggalLahir = tanggal))
+                tampilKalender = false
+            },
+            onBatal = { tampilKalender = false }
+        )
+    }
+}
