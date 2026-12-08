@@ -41,3 +41,16 @@ fun RegisterScreen(
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
     val uiState = viewModel.uiStateRegister
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color.White)
+            .verticalScroll(rememberScrollState())
+    ) {
+        HeaderPemandangan(
+            emoji = "🐐",
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(230.dp)
+        )
