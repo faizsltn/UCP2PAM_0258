@@ -113,3 +113,39 @@ fun RegisterScreen(
             }
 
             Spacer(Modifier.height(24.dp))
+
+            TombolUtama(
+                teks = "Daftar",
+                enabled = viewModel.isInputValid(),
+                isLoading = uiState.isLoading,
+                onClick = {
+                    coroutineScope.launch {
+                        if (viewModel.register()) {
+                            Toast.makeText(
+                                context,
+                                "Registrasi berhasil, silakan login",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            navigateToLogin()
+                        }
+                    }
+                }
+            )
+
+            Spacer(Modifier.height(16.dp))
+
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = "Sudah punya akun? ", color = TeksAbu)
+                Text(
+                    text = "Masuk",
+                    color = HijauUtama,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clickable { navigateToLogin() }
+                )
+            }
+        }
+    }
+}
