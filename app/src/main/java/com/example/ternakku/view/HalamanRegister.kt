@@ -54,3 +54,22 @@ fun RegisterScreen(
                 .fillMaxWidth()
                 .height(230.dp)
         )
+
+        LembarPutih(modifier = Modifier.offset(y = (-28).dp)) {
+            Text(
+                text = "Buat akun baru",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "Daftar untuk mulai mencatat hewan ternakmu",
+                style = MaterialTheme.typography.bodyMedium,
+                color = TeksAbu,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(Modifier.height(24.dp))
