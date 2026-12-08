@@ -323,3 +323,19 @@ fun ChipStatus(status: String, modifier: Modifier = Modifier) {
             .padding(horizontal = 12.dp, vertical = 4.dp)
     )
 }
+
+/* ================= FUNGSI BANTU ================= */
+
+// Memilih gambar hewan otomatis sesuai jenis
+fun emojiHewan(jenis: String): String = when (jenis.trim().lowercase()) {
+    "sapi" -> "🐄"
+    "kerbau" -> "🐃"
+    "kambing" -> "🐐"
+    "domba" -> "🐑"
+    "ayam" -> "🐔"
+    "bebek" -> "🦆"
+    "kuda" -> "🐎"
+    "kelinci" -> "🐇"
+    "babi" -> "🐖"
+    else -> "🐾"
+}
