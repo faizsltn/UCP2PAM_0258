@@ -525,3 +525,10 @@ fun KartuHewan(
         }
     }
 }
+
+// Format Rupiah untuk angka besar (Long), misalnya total nilai ternak
+private fun formatRupiahPanjang(nilai: Long): String {
+    val format = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"))
+    format.maximumFractionDigits = 0
+    return format.format(nilai)
+}
