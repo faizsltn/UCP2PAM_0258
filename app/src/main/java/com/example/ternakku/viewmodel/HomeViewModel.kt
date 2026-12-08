@@ -30,3 +30,17 @@ class HomeViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel(
 
     val username: String
         get() = SesiLogin.username ?: ""
+
+    /* Hewan yang ditampilkan di katalog:
+       semua hewan, atau hanya yang nama/jenisnya cocok dengan kata kunci.
+       Pencarian dilakukan di aplikasi, backend tidak perlu diubah */
+    val hewanTampil: List<DataHewan>
+        get() {
+            val semua = (listHewan as? StatusUiHewan.Success)?.hewan ?: return emptyList()
+            val kata = kataKunci.trim()
+            if (kata.isBlank()) return semua
+            return semua.filter {
+                it.nama.contains(kata, ignoreCase = true) ||
+                        it.jenis.contains(kata, ignoreCase = true)
+            }
+        }
