@@ -15,3 +15,11 @@ interface RepositoryTernak {
     // Auth
     suspend fun login(request: LoginRequest): Response<LoginResponse>
     suspend fun register(request: RegisterRequest): Response<RegisterResponse>
+
+    // Hewan
+    suspend fun getDataHewan(): List<DataHewan>
+    suspend fun getSatuHewan(id: Int): DataHewan
+    suspend fun postDataHewan(hewan: HewanRequest): Response<ResponseHewan>
+    suspend fun editSatuHewan(id: Int, hewan: HewanRequest): Response<ResponseHewan>
+    suspend fun hapusSatuHewan(id: Int): Response<ResponsePesan>
+}
