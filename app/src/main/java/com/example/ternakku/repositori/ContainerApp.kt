@@ -62,3 +62,11 @@ class DefaultContainerApp : ContainerApp {
         JaringanRepositoryTernak(retrofitService)
     }
 }
+
+class AplikasiTernak : Application() {
+    lateinit var container: ContainerApp
+    override fun onCreate() {
+        super.onCreate()
+        this.container = DefaultContainerApp()
+    }
+}
