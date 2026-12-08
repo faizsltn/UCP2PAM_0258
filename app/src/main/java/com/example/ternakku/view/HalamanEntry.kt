@@ -169,3 +169,50 @@ fun EntryHewanBody(
         }
     }
 }
+
+private val pilihanJenis = listOf("Sapi", "Kambing", "Domba", "Ayam", "Kerbau", "Bebek")
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FormInputHewan(
+    detailHewan: DetailHewan,
+    onValueChange: (DetailHewan) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var tampilKalender by remember { mutableStateOf(false) }
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        KolomInput(
+            value = detailHewan.nama,
+            onValueChange = { onValueChange(detailHewan.copy(nama = it)) },
+            label = "Nama Hewan*",
+            placeholder = "contoh: Sapi Limousin"
+        )
+
+        KolomInput(
+            value = detailHewan.jenis,
+            onValueChange = { onValueChange(detailHewan.copy(jenis = it)) },
+            label = "Jenis*",
+            placeholder = "contoh: Sapi"
+        )
+        // Pilihan cepat jenis hewan
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.horizontalScroll(rememberScrollState())
+        ) {
+            pilihanJenis.forEach { jenis ->
+                FilterChip(
+                    selected = detailHewan.jenis.equals(jenis, ignoreCase = true),
+                    onClick = { onValueChange(detailHewan.copy(jenis = jenis)) },
+                    label = { Text("${emojiHewan(jenis)} $jenis") },
+                    shape = RoundedCornerShape(50),
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = HijauMuda,
+                        selectedLabelColor = HijauTua
+                    )
+                )
+            }
+        }
