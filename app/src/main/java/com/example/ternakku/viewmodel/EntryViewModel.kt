@@ -62,3 +62,21 @@ data class DetailHewan(
     val harga: String = "",
     val status: String = "tersedia"
 )
+
+/* Validasi input form, dipakai di Entry dan Edit */
+fun DetailHewan.isValid(): Boolean =
+    nama.isNotBlank() &&
+            jenis.isNotBlank() &&
+            tanggalLahirValid(tanggalLahir) &&
+            (harga.toIntOrNull() ?: 0) > 0
+
+/* Cek format tanggal YYYY-MM-DD dan tanggalnya benar-benar ada */
+fun tanggalLahirValid(tanggal: String): Boolean {
+    if (!Regex("""\d{4}-\d{2}-\d{2}""").matches(tanggal)) return false
+    return try {
+        SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }.parse(tanggal)
+        true
+    } catch (e: ParseException) {
+        false
+    }
+}
