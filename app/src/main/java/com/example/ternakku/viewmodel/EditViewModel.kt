@@ -43,3 +43,23 @@ class EditViewModel(
         )
         pesanError = null
     }
+
+    suspend fun editSatuHewan(): Boolean {
+        if (!uiStateHewan.detailHewan.isValid()) return false
+        return try {
+            val resp = repositoryTernak.editSatuHewan(
+                idHewan,
+                uiStateHewan.detailHewan.toHewanRequest()
+            )
+            if (resp.isSuccessful) {
+                true
+            } else {
+                pesanError = ambilPesanError(resp.errorBody()?.string(), "Gagal mengubah data")
+                false
+            }
+        } catch (e: IOException) {
+            pesanError = "Tidak dapat terhubung ke server"
+            false
+        }
+    }
+}
