@@ -13,3 +13,27 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 interface ContainerApp {
     val repositoryTernak: RepositoryTernak
 }
+
+class DefaultContainerApp : ContainerApp {
+    // 10.0.2.2 = alamat "localhost" laptop jika dilihat dari emulator
+    private val baseUrl = "http://10.0.2.2:3000/api/v1/"
+
+    // Menampilkan isi request & response di Logcat (membantu debugging)
+    private val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+
+    // Menempelkan header "Authorization: Bearer <token>" ke setiap request
+    // jika user sudah login
+    private val tokenInterceptor = Interceptor { chain ->
+        val requestAsli = chain.request()
+        val token = SesiLogin.token
+        val request = if (token != null) {
+            requestAsli.newBuilder()
+                .addHeader("Authorization", "Bearer $token")
+                .build()
+        } else {
+            requestAsli
+        }
+        chain.proceed(request)
+    }
