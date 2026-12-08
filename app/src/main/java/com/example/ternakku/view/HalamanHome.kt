@@ -374,3 +374,72 @@ fun DaftarHewan(
         }
     }
 }
+
+@Composable
+fun KartuRingkasan(hewan: List<DataHewan>, modifier: Modifier = Modifier) {
+    val tersedia = hewan.count { it.status == "tersedia" }
+    val terjual = hewan.count { it.status == "terjual" }
+    val jumlahJenis = hewan.map { it.jenis.trim().lowercase() }.distinct().size
+    // Total harga semua hewan yang masih tersedia (Long supaya tidak overflow)
+    val nilaiTersedia = hewan.filter { it.status == "tersedia" }.sumOf { it.harga.toLong() }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(Brush.linearGradient(listOf(KuningMuda, KuningHangat)))
+            .padding(14.dp)
+    ) {
+        // Ilustrasi peternakan besar, selebar kartu
+        IlustrasiPeternakan(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(150.dp)
+        )
+
+        Spacer(Modifier.height(14.dp))
+
+        Row(
+            verticalAlignment = Alignment.Bottom,
+            modifier = Modifier.padding(horizontal = 6.dp)
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "${hewan.size}",
+                    style = MaterialTheme.typography.displaySmall,
+                    fontWeight = FontWeight.Bold,
+                    color = CoklatTua
+                )
+                Text(
+                    text = "Total hewan ternak",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = CoklatTua
+                )
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = "Nilai ternak tersedia",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = CoklatTua
+                )
+                Text(
+                    text = formatRupiahPanjang(nilaiTersedia),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = HijauTua
+                )
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.padding(horizontal = 6.dp)
+        ) {
+            InfoKecil(label = "Tersedia", nilai = tersedia)
+            InfoKecil(label = "Terjual", nilai = terjual)
+            InfoKecil(label = "Jenis", nilai = jumlahJenis)
+        }
+    }
+}
