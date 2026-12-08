@@ -1,0 +1,20 @@
+package com.example.ternakku.viewmodel
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.ternakku.modeldata.DataHewan
+import com.example.ternakku.repositori.RepositoryTernak
+import com.example.ternakku.repositori.SesiLogin
+import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
+
+sealed interface StatusUiHewan {
+    data class Success(val hewan: List<DataHewan> = listOf()) : StatusUiHewan
+    object Error : StatusUiHewan
+    object Loading : StatusUiHewan
+    object SesiHabis : StatusUiHewan   // token tidak valid / kadaluarsa (401 / 403)
+}
