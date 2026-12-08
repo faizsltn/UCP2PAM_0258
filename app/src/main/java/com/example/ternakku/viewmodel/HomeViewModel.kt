@@ -52,3 +52,20 @@ class HomeViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel(
     fun updateKataKunci(kata: String) {
         kataKunci = kata
     }
+
+    fun loadHewan() {
+        viewModelScope.launch {
+            // Tampilkan loading hanya jika belum ada data, supaya daftar tidak berkedip
+            if (listHewan !is StatusUiHewan.Success) listHewan = StatusUiHewan.Loading
+            listHewan = try {
+                StatusUiHewan.Success(repositoryTernak.getDataHewan())
+            } catch (e: HttpException) {
+                if (e.code() == 401 || e.code() == 403) StatusUiHewan.SesiHabis
+                else StatusUiHewan.Error
+            } catch (e: IOException) {
+                StatusUiHewan.Error
+            } catch (e: Exception) {
+                StatusUiHewan.Error
+            }
+        }
+    }
