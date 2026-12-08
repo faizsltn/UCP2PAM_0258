@@ -146,3 +146,28 @@ fun HomeScreen(
             )
         }
     }
+
+    if (tampilDialogLogout) {
+        AlertDialog(
+            onDismissRequest = { tampilDialogLogout = false },
+            title = { Text("Keluar dari akun?") },
+            text = { Text("Kamu perlu login lagi untuk mengakses katalog ternak.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    tampilDialogLogout = false
+                    viewModel.logout()
+                    navigateToLogin()
+                }) {
+                    Text("Keluar", color = MerahLembut)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { tampilDialogLogout = false }) {
+                    Text("Batal")
+                }
+            },
+            containerColor = Color.White,
+            shape = RoundedCornerShape(24.dp)
+        )
+    }
+}
