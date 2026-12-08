@@ -24,3 +24,13 @@ interface ServiceApiTernak {
 
     @POST("auth/login")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
+
+    // ===== Hewan (wajib token, ditempel otomatis oleh interceptor) =====
+    @GET("hewan")
+    suspend fun getHewan(): ResponseListHewan
+
+    @GET("hewan/{id}")
+    suspend fun getSatuHewan(@Path("id") id: Int): ResponseHewan
+
+    @POST("hewan")
+    suspend fun postHewan(@Body hewan: HewanRequest): Response<ResponseHewan>
