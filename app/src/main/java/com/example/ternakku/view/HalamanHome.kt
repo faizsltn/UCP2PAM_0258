@@ -280,3 +280,10 @@ fun HomeStatus(
         is StatusUiHewan.SesiHabis -> TampilanLoading(modifier)
     }
 }
+
+@Composable
+fun TampilanLoading(modifier: Modifier = Modifier) {
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        CircularProgressIndicator(color = HijauUtama)
+    }
+}
