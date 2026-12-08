@@ -20,3 +20,19 @@ data class UIStateLogin(
     val isLoading: Boolean = false,
     val pesanError: String? = null
 )
+
+class LoginViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel() {
+    var uiStateLogin by mutableStateOf(UIStateLogin())
+        private set
+
+    fun updateEmail(email: String) {
+        uiStateLogin = uiStateLogin.copy(email = email, pesanError = null)
+    }
+
+    fun updatePassword(password: String) {
+        uiStateLogin = uiStateLogin.copy(password = password, pesanError = null)
+    }
+
+    fun isInputValid(): Boolean = with(uiStateLogin) {
+        email.isNotBlank() && password.isNotBlank()
+    }
