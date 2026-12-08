@@ -305,3 +305,21 @@ fun KolomInput(
         modifier = modifier.fillMaxWidth()
     )
 }
+
+/* ================= CHIP STATUS ================= */
+@Composable
+fun ChipStatus(status: String, modifier: Modifier = Modifier) {
+    val tersedia = status == "tersedia"
+    Text(
+        text = if (tersedia) "Tersedia" else "Terjual",
+        color = if (tersedia) HijauTua else OranyeTua,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.SemiBold,
+        modifier = modifier
+            .background(
+                color = if (tersedia) HijauMuda else OranyeMuda,
+                shape = RoundedCornerShape(50)
+            )
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+    )
+}
