@@ -32,3 +32,18 @@ class DetailViewModel(
     init {
         getSatuHewan()
     }
+
+    fun getSatuHewan() {
+        viewModelScope.launch {
+            statusUIDetail = StatusUIDetail.Loading
+            statusUIDetail = try {
+                StatusUIDetail.Success(satuHewan = repositoryTernak.getSatuHewan(idHewan))
+            } catch (e: IOException) {
+                StatusUIDetail.Error
+            } catch (e: HttpException) {
+                StatusUIDetail.Error
+            } catch (e: Exception) {
+                StatusUIDetail.Error
+            }
+        }
+    }
