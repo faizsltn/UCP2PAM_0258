@@ -287,3 +287,34 @@ fun TampilanLoading(modifier: Modifier = Modifier) {
         CircularProgressIndicator(color = HijauUtama)
     }
 }
+
+@Composable
+fun TampilanError(retryAction: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(text = "📡", fontSize = 56.sp)
+        Spacer(Modifier.height(12.dp))
+        Text(
+            text = stringResource(R.string.gagal),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = "Pastikan backend sudah berjalan dan koneksi aktif",
+            style = MaterialTheme.typography.bodyMedium,
+            color = TeksAbu,
+            textAlign = TextAlign.Center
+        )
+        Spacer(Modifier.height(16.dp))
+        Button(
+            onClick = retryAction,
+            shape = RoundedCornerShape(50),
+            colors = ButtonDefaults.buttonColors(containerColor = HijauUtama)
+        ) {
+            Text(stringResource(R.string.retry))
+        }
+    }
+}
