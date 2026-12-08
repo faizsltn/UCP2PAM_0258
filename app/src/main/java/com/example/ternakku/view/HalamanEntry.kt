@@ -289,3 +289,50 @@ fun FormInputHewan(
         )
     }
 }
+
+/* Dialog kalender untuk memilih tanggal lahir */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DialogKalender(
+    tanggalAwal: String,
+    onPilih: (String) -> Unit,
+    onBatal: () -> Unit
+) {
+    val state = rememberDatePickerState(
+        initialSelectedDateMillis = tanggalKeMillis(tanggalAwal),
+        // Tanggal lahir tidak boleh di masa depan
+        selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+                utcTimeMillis <= System.currentTimeMillis()
+        }
+    )
+
+    DatePickerDialog(
+        onDismissRequest = onBatal,
+        confirmButton = {
+            TextButton(onClick = {
+                val terpilih = state.selectedDateMillis
+                if (terpilih != null) onPilih(millisKeTanggal(terpilih)) else onBatal()
+            }) {
+                Text("Pilih", color = HijauUtama)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onBatal) {
+                Text("Batal", color = TeksAbu)
+            }
+        },
+        colors = DatePickerDefaults.colors(containerColor = Color.White)
+    ) {
+        DatePicker(
+            state = state,
+            colors = DatePickerDefaults.colors(
+                containerColor = Color.White,
+                selectedDayContainerColor = HijauUtama,
+                todayDateBorderColor = HijauUtama,
+                todayContentColor = HijauUtama,
+                selectedYearContainerColor = HijauUtama
+            )
+        )
+    }
+}
