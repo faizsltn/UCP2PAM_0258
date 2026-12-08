@@ -21,3 +21,17 @@ class EditViewModel(
 
     var pesanError by mutableStateOf<String?>(null)
         private set
+
+    private val idHewan: Int = checkNotNull(savedStateHandle[DestinasiEdit.itemIdArg])
+
+    /* Saat halaman Edit dibuka, data lama langsung dimuat ke form */
+    init {
+        viewModelScope.launch {
+            try {
+                val hewan = repositoryTernak.getSatuHewan(idHewan)
+                uiStateHewan = hewan.toUiStateHewan(isEntryValid = hewan.toDetailHewan().isValid())
+            } catch (e: Exception) {
+                pesanError = "Gagal memuat data hewan"
+            }
+        }
+    }
