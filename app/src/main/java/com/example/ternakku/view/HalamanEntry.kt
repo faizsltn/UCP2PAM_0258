@@ -336,3 +336,19 @@ fun DialogKalender(
         )
     }
 }
+
+/* Konversi "2024-03-10" <-> milidetik (kalender memakai zona waktu UTC) */
+private fun formatTanggalUtc(): SimpleDateFormat =
+    SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+
+private fun tanggalKeMillis(tanggal: String): Long? {
+    if (!tanggalLahirValid(tanggal)) return null
+    return try {
+        formatTanggalUtc().parse(tanggal)?.time
+    } catch (e: Exception) {
+        null
+    }
+}
+
+private fun millisKeTanggal(millis: Long): String = formatTanggalUtc().format(Date(millis))
+
