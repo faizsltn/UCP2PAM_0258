@@ -37,3 +37,28 @@ class DefaultContainerApp : ContainerApp {
         }
         chain.proceed(request)
     }
+
+    private val klien = OkHttpClient.Builder()
+        .addInterceptor(tokenInterceptor)
+        .addInterceptor(logging)
+        .build()
+
+    private val retrofit: Retrofit = Retrofit.Builder()
+        .baseUrl(baseUrl)
+        .addConverterFactory(
+            Json {
+                ignoreUnknownKeys = true   // abaikan field lain dari backend (createdAt, updatedAt)
+                isLenient = true
+            }.asConverterFactory("application/json".toMediaType())
+        )
+        .client(klien)
+        .build()
+
+    private val retrofitService: ServiceApiTernak by lazy {
+        retrofit.create(ServiceApiTernak::class.java)
+    }
+
+    override val repositoryTernak: RepositoryTernak by lazy {
+        JaringanRepositoryTernak(retrofitService)
+    }
+}
