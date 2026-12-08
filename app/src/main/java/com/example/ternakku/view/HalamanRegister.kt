@@ -73,3 +73,43 @@ fun RegisterScreen(
             )
 
             Spacer(Modifier.height(24.dp))
+
+            KolomInput(
+                value = uiState.username,
+                onValueChange = viewModel::updateUsername,
+                label = "Username",
+                placeholder = "minimal 3 karakter, tanpa spasi"
+            )
+            Spacer(Modifier.height(12.dp))
+            KolomInput(
+                value = uiState.email,
+                onValueChange = viewModel::updateEmail,
+                label = "Email",
+                placeholder = "contoh@gmail.com",
+                keyboardType = KeyboardType.Email
+            )
+            Spacer(Modifier.height(12.dp))
+            KolomInput(
+                value = uiState.password,
+                onValueChange = viewModel::updatePassword,
+                label = "Password",
+                keyboardType = KeyboardType.Password,
+                isPassword = true
+            )
+            Text(
+                text = "Minimal 8 karakter",
+                style = MaterialTheme.typography.bodySmall,
+                color = TeksAbu,
+                modifier = Modifier.padding(start = 8.dp, top = 4.dp)
+            )
+
+            if (uiState.pesanError != null) {
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = uiState.pesanError,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+
+            Spacer(Modifier.height(24.dp))
