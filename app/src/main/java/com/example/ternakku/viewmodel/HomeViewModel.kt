@@ -44,3 +44,11 @@ class HomeViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel(
                         it.jenis.contains(kata, ignoreCase = true)
             }
         }
+
+    init {
+        loadHewan()
+    }
+
+    fun updateKataKunci(kata: String) {
+        kataKunci = kata
+    }
