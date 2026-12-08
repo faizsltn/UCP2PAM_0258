@@ -36,3 +36,14 @@ class RegisterViewModel(private val repositoryTernak: RepositoryTernak) : ViewMo
     fun isInputValid(): Boolean = with(uiStateRegister) {
         username.isNotBlank() && email.isNotBlank() && password.isNotBlank()
     }
+
+    /* Validasi di sisi aplikasi, aturannya sama dengan validasi di backend */
+    private fun validasi(): String? = with(uiStateRegister) {
+        when {
+            username.trim().length < 3 -> "Username minimal 3 karakter"
+            username.trim().contains(" ") -> "Username tidak boleh mengandung spasi"
+            !Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches() -> "Format email salah"
+            password.length < 8 -> "Password minimal 8 karakter"
+            else -> null
+        }
+    }
