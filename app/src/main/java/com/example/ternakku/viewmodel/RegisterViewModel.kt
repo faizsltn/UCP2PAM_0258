@@ -47,3 +47,38 @@ class RegisterViewModel(private val repositoryTernak: RepositoryTernak) : ViewMo
             else -> null
         }
     }
+
+    suspend fun register(): Boolean {
+        val error = validasi()
+        if (error != null) {
+            uiStateRegister = uiStateRegister.copy(pesanError = error)
+            return false
+        }
+        uiStateRegister = uiStateRegister.copy(isLoading = true, pesanError = null)
+        return try {
+            val resp = repositoryTernak.register(
+                RegisterRequest(
+                    username = uiStateRegister.username.trim(),
+                    email = uiStateRegister.email.trim(),
+                    password = uiStateRegister.password
+                )
+            )
+            if (resp.isSuccessful) {
+                uiStateRegister = uiStateRegister.copy(isLoading = false)
+                true
+            } else {
+                uiStateRegister = uiStateRegister.copy(
+                    isLoading = false,
+                    pesanError = ambilPesanError(resp.errorBody()?.string(), "Registrasi gagal")
+                )
+                false
+            }
+        } catch (e: IOException) {
+            uiStateRegister = uiStateRegister.copy(
+                isLoading = false,
+                pesanError = "Tidak dapat terhubung ke server"
+            )
+            false
+        }
+    }
+}
