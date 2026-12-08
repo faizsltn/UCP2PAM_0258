@@ -67,3 +67,38 @@ import java.util.Locale
 private val MerahLumbung = Color(0xFFC0504D)
 private val CoklatAtap = Color(0xFF7B4A2E)
 private val CoklatBatang = Color(0xFF8D6E63)
+
+/* ===================== TOP BAR ===================== */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TernakTopAppBar(
+    title: String,
+    canNavigateBack: Boolean,
+    modifier: Modifier = Modifier,
+    navigateUp: () -> Unit = {},
+    actions: @Composable RowScope.() -> Unit = {}
+) {
+    CenterAlignedTopAppBar(
+        title = { Text(text = title, fontWeight = FontWeight.SemiBold) },
+        modifier = modifier,
+        navigationIcon = {
+            if (canNavigateBack) {
+                IconButton(
+                    onClick = navigateUp,
+                    modifier = Modifier
+                        .padding(start = 8.dp)
+                        .background(Color.White, CircleShape)
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.back)
+                    )
+                }
+            }
+        },
+        actions = actions,
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            containerColor = Color.Transparent
+        )
+    )
+}
