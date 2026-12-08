@@ -52,3 +52,80 @@ fun LoginScreen(
                 .fillMaxWidth()
                 .height(300.dp)
         )
+
+        // Lembar putih membulat, sedikit menimpa pemandangan
+        LembarPutih(modifier = Modifier.offset(y = (-28).dp)) {
+            Text(
+                text = "Kelola ternak\njadi lebih mudah",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "Masuk untuk mengelola katalog hewan ternakmu",
+                style = MaterialTheme.typography.bodyMedium,
+                color = TeksAbu,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(Modifier.height(24.dp))
+
+            KolomInput(
+                value = uiState.email,
+                onValueChange = viewModel::updateEmail,
+                label = "Email",
+                placeholder = "contoh@gmail.com",
+                keyboardType = KeyboardType.Email
+            )
+            Spacer(Modifier.height(12.dp))
+            KolomInput(
+                value = uiState.password,
+                onValueChange = viewModel::updatePassword,
+                label = "Password",
+                keyboardType = KeyboardType.Password,
+                isPassword = true
+            )
+
+            // Pesan error dari backend, misalnya "Password salah"
+            if (uiState.pesanError != null) {
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = uiState.pesanError,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+
+            Spacer(Modifier.height(24.dp))
+
+            TombolUtama(
+                teks = "Masuk",
+                enabled = viewModel.isInputValid(),
+                isLoading = uiState.isLoading,
+                onClick = {
+                    coroutineScope.launch {
+                        if (viewModel.login()) navigateToHome()
+                    }
+                }
+            )
+
+            Spacer(Modifier.height(16.dp))
+
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = "Belum punya akun? ", color = TeksAbu)
+                Text(
+                    text = "Daftar",
+                    color = HijauUtama,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clickable { navigateToRegister() }
+                )
+            }
+        }
+    }
+}
