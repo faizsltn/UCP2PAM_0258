@@ -16,3 +16,23 @@ data class UIStateRegister(
     val isLoading: Boolean = false,
     val pesanError: String? = null
 )
+
+class RegisterViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel() {
+    var uiStateRegister by mutableStateOf(UIStateRegister())
+        private set
+
+    fun updateUsername(username: String) {
+        uiStateRegister = uiStateRegister.copy(username = username, pesanError = null)
+    }
+
+    fun updateEmail(email: String) {
+        uiStateRegister = uiStateRegister.copy(email = email, pesanError = null)
+    }
+
+    fun updatePassword(password: String) {
+        uiStateRegister = uiStateRegister.copy(password = password, pesanError = null)
+    }
+
+    fun isInputValid(): Boolean = with(uiStateRegister) {
+        username.isNotBlank() && email.isNotBlank() && password.isNotBlank()
+    }
