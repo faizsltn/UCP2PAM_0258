@@ -171,3 +171,51 @@ fun HomeScreen(
         )
     }
 }
+
+/* ============ BAR ATAS: sapaan + tombol logout ============ */
+@Composable
+fun BarSapaan(
+    username: String,
+    onLogout: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(44.dp)
+                .background(HijauMuda, CircleShape)
+        ) {
+            Text(text = "🧑‍🌾", fontSize = 22.sp)
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = "Selamat datang 👋",
+                style = MaterialTheme.typography.bodySmall,
+                color = TeksAbu
+            )
+            Text(
+                text = "Halo, $username",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        IconButton(
+            onClick = onLogout,
+            modifier = Modifier.background(Color.White, CircleShape)
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                contentDescription = stringResource(R.string.logout),
+                tint = CoklatTua
+            )
+        }
+    }
+}
