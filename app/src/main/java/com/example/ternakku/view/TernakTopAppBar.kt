@@ -102,3 +102,40 @@ fun TernakTopAppBar(
         )
     )
 }
+
+/* ============ PEMANDANGAN (Login, Register, Detail) ============ */
+@Composable
+fun HeaderPemandangan(
+    modifier: Modifier = Modifier,
+    emoji: String? = null
+) {
+    Box(
+        modifier = modifier.background(
+            Brush.verticalGradient(listOf(LangitBiru, LangitMuda))
+        )
+    ) {
+        Canvas(modifier = Modifier.matchParentSize()) {
+            val w = size.width
+            val h = size.height
+            // Matahari
+            drawCircle(KuningHangat, radius = w * 0.08f, center = Offset(w * 0.82f, h * 0.22f))
+            // Awan
+            drawOval(Color.White, topLeft = Offset(w * 0.08f, h * 0.15f), size = Size(w * 0.22f, h * 0.08f))
+            drawOval(Color.White, topLeft = Offset(w * 0.50f, h * 0.10f), size = Size(w * 0.16f, h * 0.06f))
+            // Bukit belakang
+            drawOval(HijauTerang, topLeft = Offset(-w * 0.2f, h * 0.55f), size = Size(w * 0.9f, h * 0.7f))
+            drawOval(HijauTerang, topLeft = Offset(w * 0.35f, h * 0.50f), size = Size(w * 0.95f, h * 0.8f))
+            // Bukit depan
+            drawOval(HijauUtama, topLeft = Offset(-w * 0.1f, h * 0.75f), size = Size(w * 1.2f, h * 0.6f))
+        }
+        if (emoji != null) {
+            Text(
+                text = emoji,
+                fontSize = 80.sp,
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .offset(y = 8.dp)
+            )
+        }
+    }
+}
