@@ -339,3 +339,10 @@ fun emojiHewan(jenis: String): String = when (jenis.trim().lowercase()) {
     "babi" -> "🐖"
     else -> "🐾"
 }
+
+// 15000000 -> "Rp15.000.000"
+fun formatRupiah(harga: Int): String {
+    val format = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"))
+    format.maximumFractionDigits = 0
+    return format.format(harga)
+}
