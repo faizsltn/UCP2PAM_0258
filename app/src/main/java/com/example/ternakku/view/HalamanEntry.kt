@@ -110,3 +110,62 @@ fun EntryHewanScreen(
         )
     }
 }
+
+/* Body form, dipakai ulang oleh halaman Edit */
+@Composable
+fun EntryHewanBody(
+    uiStateHewan: UIStateHewan,
+    pesanError: String?,
+    onHewanValueChange: (DetailHewan) -> Unit,
+    onSaveClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    isLoading: Boolean = false
+) {
+    Column(
+        modifier = modifier.padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // Gambar hewan berubah otomatis sesuai jenis yang dipilih
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(160.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(Brush.verticalGradient(listOf(LangitBiru, HijauMuda)))
+        ) {
+            Text(text = emojiHewan(uiStateHewan.detailHewan.jenis), fontSize = 72.sp)
+        }
+
+        Surface(
+            shape = RoundedCornerShape(28.dp),
+            color = Color.White,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.padding(20.dp)) {
+                FormInputHewan(
+                    detailHewan = uiStateHewan.detailHewan,
+                    onValueChange = onHewanValueChange
+                )
+
+                if (pesanError != null) {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = pesanError,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+
+                Spacer(Modifier.height(20.dp))
+
+                TombolUtama(
+                    teks = stringResource(R.string.btn_simpan),
+                    onClick = onSaveClick,
+                    enabled = uiStateHewan.isEntryValid,
+                    isLoading = isLoading
+                )
+            }
+        }
+    }
+}
