@@ -28,3 +28,45 @@ fun TernakApp(
 ) {
     HostNavigasi(navController = navController, modifier = modifier)
 }
+
+@Composable
+fun HostNavigasi(
+    navController: NavHostController,
+    modifier: Modifier = Modifier
+) {
+    NavHost(
+        navController = navController,
+        startDestination = DestinasiLogin.route,   // aplikasi selalu dimulai dari Login
+        modifier = modifier
+    ) {
+        composable(DestinasiLogin.route) {
+            LoginScreen(
+                navigateToHome = {
+                    // Setelah login, halaman Login dihapus dari riwayat
+                    // supaya tombol back tidak kembali ke Login
+                    navController.navigate(DestinasiHome.route) {
+                        popUpTo(DestinasiLogin.route) { inclusive = true }
+                    }
+                },
+                navigateToRegister = { navController.navigate(DestinasiRegister.route) }
+            )
+        }
+
+        composable(DestinasiRegister.route) {
+            RegisterScreen(
+                navigateToLogin = { navController.popBackStack() }
+            )
+        }
+
+        composable(DestinasiHome.route) {
+            HomeScreen(
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                onDetailClick = { id -> navController.navigate("${DestinasiDetail.route}/$id") },
+                navigateToLogin = {
+                    // Logout / token habis: hapus Home dari riwayat, kembali ke Login
+                    navController.navigate(DestinasiLogin.route) {
+                        popUpTo(DestinasiHome.route) { inclusive = true }
+                    }
+                }
+            )
+        }
