@@ -44,3 +44,26 @@ fun EditHewanScreen(
             )
         }
     ) { innerPadding ->
+        // Memakai body form yang sama dengan halaman Entry
+        EntryHewanBody(
+            uiStateHewan = viewModel.uiStateHewan,
+            pesanError = viewModel.pesanError,
+            onHewanValueChange = viewModel::updateUiState,
+            isLoading = sedangMenyimpan,
+            onSaveClick = {
+                coroutineScope.launch {
+                    sedangMenyimpan = true
+                    if (viewModel.editSatuHewan()) {
+                        Toast.makeText(context, "Data berhasil diubah", Toast.LENGTH_SHORT).show()
+                        navigateBack()
+                    }
+                    sedangMenyimpan = false
+                }
+            },
+            modifier = Modifier
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+                .fillMaxWidth()
+        )
+    }
+}
