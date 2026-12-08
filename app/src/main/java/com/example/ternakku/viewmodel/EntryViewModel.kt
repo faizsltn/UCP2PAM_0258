@@ -26,3 +26,24 @@ class EntryViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel
         )
         pesanError = null
     }
+
+    /* Menyimpan data hewan baru.
+       Mengembalikan id hewan baru jika berhasil (dipakai untuk menyimpan foto),
+       atau null jika gagal */
+    suspend fun addHewan(): Int? {
+        if (!uiStateHewan.detailHewan.isValid()) return null
+        return try {
+            val resp = repositoryTernak.postDataHewan(uiStateHewan.detailHewan.toHewanRequest())
+            val idBaru = resp.body()?.data?.id
+            if (resp.isSuccessful && idBaru != null) {
+                idBaru
+            } else {
+                pesanError = ambilPesanError(resp.errorBody()?.string(), "Gagal menambah data")
+                null
+            }
+        } catch (e: IOException) {
+            pesanError = "Tidak dapat terhubung ke server"
+            null
+        }
+    }
+}
