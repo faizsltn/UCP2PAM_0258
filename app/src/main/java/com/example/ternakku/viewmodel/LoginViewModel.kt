@@ -67,3 +67,17 @@ class LoginViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel
         }
     }
 }
+
+/* Membaca pesan error dari backend.
+   Backend mengirim { "message": "..." } atau { "errors": [ { "msg": "..." } ] } */
+fun ambilPesanError(errorBody: String?, pesanDefault: String): String {
+    if (errorBody.isNullOrBlank()) return pesanDefault
+    return try {
+        val json = Json.parseToJsonElement(errorBody).jsonObject
+        json["errors"]?.jsonArray?.firstOrNull()?.jsonObject?.get("msg")?.jsonPrimitive?.contentOrNull
+            ?: json["message"]?.jsonPrimitive?.contentOrNull
+            ?: pesanDefault
+    } catch (e: Exception) {
+        pesanDefault
+    }
+}
