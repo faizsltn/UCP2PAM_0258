@@ -47,3 +47,18 @@ class EntryViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel
         }
     }
 }
+
+data class UIStateHewan(
+    val detailHewan: DetailHewan = DetailHewan(),
+    val isEntryValid: Boolean = false
+)
+
+/* Data yang tampil di form (semua String supaya mudah dipakai di TextField) */
+data class DetailHewan(
+    val id: Int = 0,
+    val nama: String = "",
+    val jenis: String = "",
+    val tanggalLahir: String = "",
+    val harga: String = "",
+    val status: String = "tersedia"
+)
