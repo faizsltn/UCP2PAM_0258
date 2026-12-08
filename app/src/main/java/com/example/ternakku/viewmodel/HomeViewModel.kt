@@ -69,3 +69,8 @@ class HomeViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel(
             }
         }
     }
+
+    fun logout() {
+        SesiLogin.hapus()
+    }
+}
