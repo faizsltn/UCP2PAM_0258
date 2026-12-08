@@ -38,3 +38,17 @@ fun LoginScreen(
 ) {
     val coroutineScope = rememberCoroutineScope()
     val uiState = viewModel.uiStateLogin
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color.White)
+            .verticalScroll(rememberScrollState())
+    ) {
+        // Pemandangan di bagian atas
+        HeaderPemandangan(
+            emoji = "🐄",
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(300.dp)
+        )
