@@ -70,3 +70,21 @@ fun HostNavigasi(
                 }
             )
         }
+
+        composable(DestinasiEntry.route) {
+            EntryHewanScreen(
+                navigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            DetailHewanScreen(
+                navigateToEditItem = { navController.navigate("${DestinasiEdit.route}/$it") },
+                navigateBack = { navController.popBackStack() }
+            )
+        }
