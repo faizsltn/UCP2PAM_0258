@@ -1,0 +1,113 @@
+package com.example.ternakku.view
+
+import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
+import com.example.ternakku.modeldata.DataHewan
+import com.example.ternakku.ui.theme.HijauMuda
+import com.example.ternakku.ui.theme.HijauTua
+import com.example.ternakku.ui.theme.HijauUtama
+import com.example.ternakku.ui.theme.MerahLembut
+import com.example.ternakku.ui.theme.TeksAbu
+import com.example.ternakku.viewmodel.DetailViewModel
+import com.example.ternakku.viewmodel.PenyediaViewModel
+import com.example.ternakku.viewmodel.StatusUIDetail
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
+
+@Composable
+fun DetailHewanScreen(
+    navigateToEditItem: (Int) -> Unit,
+    navigateBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: DetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
+    val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
+    var tampilDialogHapus by rememberSaveable { mutableStateOf(false) }
+
+    // Muat ulang data saat kembali dari halaman Edit
+    LaunchedEffect(Unit) {
+        viewModel.getSatuHewan()
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color.White)
+    ) {
+        when (val status = viewModel.statusUIDetail) {
+            is StatusUIDetail.Loading -> TampilanLoading(Modifier.fillMaxSize())
+            is StatusUIDetail.Error -> TampilanError(
+                retryAction = { viewModel.getSatuHewan() },
+                modifier = Modifier.fillMaxSize()
+            )
+            is StatusUIDetail.Success -> IsiDetailHewan(
+                hewan = status.satuHewan,
+                onEditClick = { navigateToEditItem(status.satuHewan.id) },
+                onDeleteClick = { tampilDialogHapus = true }
+            )
+        }
+
+        // Tombol kembali bulat di pojok kiri atas
+        IconButton(
+            onClick = navigateBack,
+            modifier = Modifier
+                .statusBarsPadding()
+                .padding(16.dp)
+                .background(Color.White, CircleShape)
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.back)
+            )
+        }
+    }
