@@ -318,3 +318,59 @@ fun TampilanError(retryAction: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/* ============ Daftar: kartu ringkasan + 1 kartu hewan per baris ============ */
+@Composable
+fun DaftarHewan(
+    hewan: List<DataHewan>,
+    semuaHewan: List<DataHewan>,
+    kataKunci: String,
+    onDetailClick: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val sedangMencari = kataKunci.isNotBlank()
+
+    LazyColumn(
+        modifier = modifier,
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 96.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        // Ringkasan selalu dihitung dari SEMUA hewan, bukan hasil pencarian
+        item {
+            KartuRingkasan(hewan = semuaHewan)
+        }
+        item {
+            Text(
+                text = if (sedangMencari) "Hasil pencarian \"${kataKunci.trim()}\" (${hewan.size})"
+                else "Katalog ternakmu",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
+            )
+        }
+
+        if (hewan.isEmpty()) {
+            item {
+                Text(
+                    text = if (sedangMencari) "Tidak ada hewan yang cocok dengan \"${kataKunci.trim()}\""
+                    else stringResource(R.string.tidak_ada_data),
+                    color = TeksAbu,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 32.dp)
+                )
+            }
+        } else {
+            items(items = hewan, key = { it.id }) { item ->
+                KartuHewan(
+                    hewan = item,
+                    onClick = { onDetailClick(item.id) }
+                )
+            }
+        }
+    }
+}
