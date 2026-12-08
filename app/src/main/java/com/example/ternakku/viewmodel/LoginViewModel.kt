@@ -36,3 +36,34 @@ class LoginViewModel(private val repositoryTernak: RepositoryTernak) : ViewModel
     fun isInputValid(): Boolean = with(uiStateLogin) {
         email.isNotBlank() && password.isNotBlank()
     }
+
+    /* Mengirim email & password ke backend.
+       Jika berhasil, token JWT disimpan di SesiLogin */
+    suspend fun login(): Boolean {
+        if (!isInputValid()) return false
+        uiStateLogin = uiStateLogin.copy(isLoading = true, pesanError = null)
+        return try {
+            val resp = repositoryTernak.login(
+                LoginRequest(uiStateLogin.email.trim(), uiStateLogin.password)
+            )
+            val body = resp.body()
+            if (resp.isSuccessful && body != null) {
+                SesiLogin.simpan(body.token, body.user.username)
+                uiStateLogin = uiStateLogin.copy(isLoading = false)
+                true
+            } else {
+                uiStateLogin = uiStateLogin.copy(
+                    isLoading = false,
+                    pesanError = ambilPesanError(resp.errorBody()?.string(), "Login gagal")
+                )
+                false
+            }
+        } catch (e: IOException) {
+            uiStateLogin = uiStateLogin.copy(
+                isLoading = false,
+                pesanError = "Tidak dapat terhubung ke server"
+            )
+            false
+        }
+    }
+}
