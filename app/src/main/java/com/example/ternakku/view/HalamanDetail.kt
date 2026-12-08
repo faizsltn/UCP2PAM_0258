@@ -129,3 +129,99 @@ fun DetailHewanScreen(
         )
     }
 }
+
+@Composable
+fun IsiDetailHewan(
+    hewan: DataHewan,
+    onEditClick: () -> Unit,
+    onDeleteClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+    ) {
+        // Pemandangan dengan gambar hewan sesuai jenis
+        HeaderPemandangan(
+            emoji = emojiHewan(hewan.jenis),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(320.dp)
+        )
+
+        LembarPutih(modifier = Modifier.offset(y = (-28).dp)) {
+            // Nama + status
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = hewan.nama,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                ChipStatus(status = hewan.status)
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            // Garis hijau + keterangan singkat
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .width(24.dp)
+                        .height(2.dp)
+                        .background(HijauUtama)
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = "${hewan.jenis} ternak yang tercatat di katalog TernakKU",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TeksAbu
+                )
+            }
+
+            Spacer(Modifier.height(20.dp))
+
+            KotakInformasi(hewan = hewan)
+
+            Spacer(Modifier.height(20.dp))
+
+            Text(
+                text = "Harga",
+                style = MaterialTheme.typography.bodySmall,
+                color = TeksAbu
+            )
+            Text(
+                text = formatRupiah(hewan.harga),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = HijauTua
+            )
+
+            Spacer(Modifier.height(24.dp))
+
+            TombolUtama(
+                teks = "Edit Data",
+                onClick = onEditClick
+            )
+            Spacer(Modifier.height(12.dp))
+            OutlinedButton(
+                onClick = onDeleteClick,
+                shape = RoundedCornerShape(50),
+                border = BorderStroke(1.dp, MerahLembut),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MerahLembut),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(text = "Hapus Data", fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
+}
