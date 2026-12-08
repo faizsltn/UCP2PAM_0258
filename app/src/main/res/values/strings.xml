@@ -14,3 +14,9 @@
     <string name="ya">Ya</string>
     <string name="tidak">Tidak</string>
     <string name="retry">Coba Lagi</string>
+    <string name="gagal">Gagal memuat data</string>
+    <string name="loading">Memuat...</string>
+    <string name="perhatian">Perhatian!</string>
+    <string name="tanya_hapus">Apakah yakin akan menghapus data ini?</string>
+    <string name="tidak_ada_data">Belum ada data hewan</string>
+</resources>
