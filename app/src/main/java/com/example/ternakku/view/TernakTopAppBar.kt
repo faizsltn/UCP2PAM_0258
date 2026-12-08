@@ -139,3 +139,77 @@ fun HeaderPemandangan(
         }
     }
 }
+
+/* ============ ILUSTRASI PETERNAKAN (kartu ringkasan Home) ============ */
+@Composable
+fun IlustrasiPeternakan(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.clip(RoundedCornerShape(20.dp))) {
+        val w = size.width
+        val h = size.height
+        // Ukuran benda mengikuti sisi terpendek, supaya tidak gepeng / melar
+        val u = minOf(w, h)
+
+        // Langit
+        drawRect(Brush.verticalGradient(listOf(LangitBiru, LangitMuda)))
+        // Matahari
+        drawCircle(KuningHangat, radius = u * 0.14f, center = Offset(w * 0.86f, h * 0.25f))
+        // Awan
+        drawOval(Color.White, topLeft = Offset(w * 0.08f, h * 0.12f), size = Size(u * 0.36f, u * 0.14f))
+        drawOval(Color.White, topLeft = Offset(w * 0.45f, h * 0.08f), size = Size(u * 0.26f, u * 0.10f))
+        // Bukit belakang
+        drawOval(HijauTerang, topLeft = Offset(-w * 0.3f, h * 0.50f), size = Size(w * 1.0f, h * 0.8f))
+        drawOval(HijauTerang, topLeft = Offset(w * 0.35f, h * 0.54f), size = Size(w * 1.0f, h * 0.8f))
+
+        val tanah = h * 0.72f   // garis tempat lumbung & pohon berdiri
+
+        // Lumbung (badan + atap + pintu)
+        val lw = u * 0.36f
+        val lh = u * 0.30f
+        val lx = w * 0.60f - lw / 2
+        val ly = tanah - lh
+        drawRect(MerahLumbung, topLeft = Offset(lx, ly), size = Size(lw, lh))
+        val atap = Path().apply {
+            moveTo(lx - u * 0.04f, ly)
+            lineTo(lx + lw / 2, ly - u * 0.18f)
+            lineTo(lx + lw + u * 0.04f, ly)
+            close()
+        }
+        drawPath(atap, CoklatAtap)
+        drawRect(
+            Color.White.copy(alpha = 0.9f),
+            topLeft = Offset(lx + lw * 0.35f, ly + lh * 0.4f),
+            size = Size(lw * 0.3f, lh * 0.6f)
+        )
+
+        // Pohon utama
+        val px = w * 0.25f
+        drawRect(CoklatBatang, topLeft = Offset(px - u * 0.03f, tanah - u * 0.24f), size = Size(u * 0.06f, u * 0.24f))
+        drawCircle(HijauUtama, radius = u * 0.13f, center = Offset(px, tanah - u * 0.28f))
+        drawCircle(HijauTua, radius = u * 0.09f, center = Offset(px + u * 0.08f, tanah - u * 0.22f))
+
+        // Pohon kecil tambahan jika ilustrasi lebar
+        if (w > h * 1.6f) {
+            val px2 = w * 0.08f
+            drawRect(CoklatBatang, topLeft = Offset(px2 - u * 0.02f, tanah - u * 0.16f), size = Size(u * 0.04f, u * 0.16f))
+            drawCircle(HijauTua, radius = u * 0.09f, center = Offset(px2, tanah - u * 0.19f))
+        }
+
+        // Bukit depan
+        drawOval(HijauUtama, topLeft = Offset(-w * 0.1f, tanah), size = Size(w * 1.2f, h * 0.6f))
+
+        // Pagar kayu
+        val pagarY = h * 0.82f
+        drawLine(Color.White, Offset(0f, pagarY), Offset(w, pagarY), strokeWidth = u * 0.025f)
+        drawLine(Color.White, Offset(0f, pagarY + u * 0.07f), Offset(w, pagarY + u * 0.07f), strokeWidth = u * 0.025f)
+        var x = u * 0.06f
+        while (x < w) {
+            drawLine(
+                Color.White,
+                Offset(x, pagarY - u * 0.07f),
+                Offset(x, pagarY + u * 0.13f),
+                strokeWidth = u * 0.025f
+            )
+            x += u * 0.16f
+        }
+    }
+}
