@@ -111,3 +111,21 @@ fun DetailHewanScreen(
             )
         }
     }
+
+    if (tampilDialogHapus) {
+        DialogKonfirmasiHapus(
+            onConfirm = {
+                tampilDialogHapus = false
+                coroutineScope.launch {
+                    if (viewModel.hapusSatuHewan()) {
+                        Toast.makeText(context, "Data berhasil dihapus", Toast.LENGTH_SHORT).show()
+                        navigateBack()
+                    } else {
+                        Toast.makeText(context, "Gagal menghapus data", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            },
+            onCancel = { tampilDialogHapus = false }
+        )
+    }
+}
