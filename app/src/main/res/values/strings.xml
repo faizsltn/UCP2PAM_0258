@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">ternakku</string>
-</resources>
+    <string name="app_name">TernakKU</string>
+    <string name="login">Login</string>
+    <string name="register">Daftar Akun</string>
+    <string name="home">Katalog Ternak</string>
