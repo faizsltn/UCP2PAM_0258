@@ -213,3 +213,21 @@ fun IlustrasiPeternakan(modifier: Modifier = Modifier) {
         }
     }
 }
+
+/* ======== LEMBAR PUTIH MEMBULAT (bagian bawah layar) ======== */
+@Composable
+fun LembarPutih(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+        color = Color.White
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 28.dp),
+            content = content
+        )
+    }
+}
