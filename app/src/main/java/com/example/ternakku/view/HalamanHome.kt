@@ -1,0 +1,148 @@
+package com.example.ternakku.view
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
+import com.example.ternakku.modeldata.DataHewan
+import com.example.ternakku.ui.theme.CoklatTua
+import com.example.ternakku.ui.theme.GarisLembut
+import com.example.ternakku.ui.theme.HijauMuda
+import com.example.ternakku.ui.theme.HijauTua
+import com.example.ternakku.ui.theme.HijauUtama
+import com.example.ternakku.ui.theme.Krem
+import com.example.ternakku.ui.theme.KuningHangat
+import com.example.ternakku.ui.theme.KuningMuda
+import com.example.ternakku.ui.theme.MerahLembut
+import com.example.ternakku.ui.theme.TeksAbu
+import com.example.ternakku.viewmodel.HomeViewModel
+import com.example.ternakku.viewmodel.PenyediaViewModel
+import com.example.ternakku.viewmodel.StatusUiHewan
+import java.text.NumberFormat
+import java.util.Locale
+
+@Composable
+fun HomeScreen(
+    navigateToItemEntry: () -> Unit,
+    onDetailClick: (Int) -> Unit,
+    navigateToLogin: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
+    var tampilDialogLogout by rememberSaveable { mutableStateOf(false) }
+
+    // Muat ulang data setiap kali kembali ke halaman ini
+    LaunchedEffect(Unit) {
+        viewModel.loadHewan()
+    }
+
+    // Jika token tidak valid / kadaluarsa -> kembali ke Login
+    LaunchedEffect(viewModel.listHewan) {
+        if (viewModel.listHewan is StatusUiHewan.SesiHabis) {
+            viewModel.logout()
+            navigateToLogin()
+        }
+    }
+
+    Scaffold(
+        modifier = modifier,
+        containerColor = Krem,
+        topBar = {
+            BarSapaan(
+                username = viewModel.username,
+                onLogout = { tampilDialogLogout = true }
+            )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = navigateToItemEntry,
+                containerColor = CoklatTua,
+                contentColor = Color.White,
+                shape = RoundedCornerShape(50),
+                icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                text = { Text(stringResource(R.string.entry_hewan)) }
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+        ) {
+            // Kolom pencarian diletakkan di luar daftar,
+            // supaya tidak hilang saat data sedang dimuat
+            KolomCari(
+                value = viewModel.kataKunci,
+                onValueChange = viewModel::updateKataKunci,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp)
+            )
+            HomeStatus(
+                homeUiState = viewModel.listHewan,
+                hewanTampil = viewModel.hewanTampil,
+                kataKunci = viewModel.kataKunci,
+                retryAction = { viewModel.loadHewan() },
+                onDetailClick = onDetailClick,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+            )
+        }
+    }
