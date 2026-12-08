@@ -80,3 +80,11 @@ fun tanggalLahirValid(tanggal: String): Boolean {
         false
     }
 }
+
+fun DetailHewan.toHewanRequest(): HewanRequest = HewanRequest(
+    nama = nama.trim(),
+    jenis = jenis.trim(),
+    tanggalLahir = tanggalLahir.trim(),
+    harga = harga.toInt(),
+    status = status
+)
