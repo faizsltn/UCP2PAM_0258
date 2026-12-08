@@ -88,3 +88,8 @@ fun DetailHewan.toHewanRequest(): HewanRequest = HewanRequest(
     harga = harga.toInt(),
     status = status
 )
+
+fun DataHewan.toUiStateHewan(isEntryValid: Boolean = false): UIStateHewan = UIStateHewan(
+    detailHewan = this.toDetailHewan(),
+    isEntryValid = isEntryValid
+)
