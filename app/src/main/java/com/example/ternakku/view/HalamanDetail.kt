@@ -225,3 +225,35 @@ fun IsiDetailHewan(
         }
     }
 }
+
+/* Kotak info 3 kolom: Jenis | Lahir | Umur */
+@Composable
+fun KotakInformasi(hewan: DataHewan, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .border(1.dp, HijauMuda, RoundedCornerShape(20.dp))
+    ) {
+        Text(
+            text = "Informasi Ternak",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = HijauTua,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(HijauMuda)
+                .padding(vertical = 8.dp)
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 14.dp)
+        ) {
+            KolomInfo(label = "Jenis", nilai = hewan.jenis, modifier = Modifier.weight(1f))
+            KolomInfo(label = "Lahir", nilai = formatTanggal(hewan.tanggalLahir), modifier = Modifier.weight(1f))
+            KolomInfo(label = "Umur", nilai = hitungUmur(hewan.tanggalLahir), modifier = Modifier.weight(1f))
+        }
+    }
+}
