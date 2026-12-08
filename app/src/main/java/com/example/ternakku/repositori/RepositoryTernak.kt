@@ -23,3 +23,31 @@ interface RepositoryTernak {
     suspend fun editSatuHewan(id: Int, hewan: HewanRequest): Response<ResponseHewan>
     suspend fun hapusSatuHewan(id: Int): Response<ResponsePesan>
 }
+
+class JaringanRepositoryTernak(
+    private val serviceApiTernak: ServiceApiTernak
+) : RepositoryTernak {
+
+    override suspend fun login(request: LoginRequest): Response<LoginResponse> =
+        serviceApiTernak.login(request)
+
+    override suspend fun register(request: RegisterRequest): Response<RegisterResponse> =
+        serviceApiTernak.register(request)
+
+    // Backend membungkus data dalam { success, message, data },
+    // jadi di sini kita ambil bagian "data"-nya saja
+    override suspend fun getDataHewan(): List<DataHewan> =
+        serviceApiTernak.getHewan().data
+
+    override suspend fun getSatuHewan(id: Int): DataHewan =
+        checkNotNull(serviceApiTernak.getSatuHewan(id).data)
+
+    override suspend fun postDataHewan(hewan: HewanRequest): Response<ResponseHewan> =
+        serviceApiTernak.postHewan(hewan)
+
+    override suspend fun editSatuHewan(id: Int, hewan: HewanRequest): Response<ResponseHewan> =
+        serviceApiTernak.editSatuHewan(id, hewan)
+
+    override suspend fun hapusSatuHewan(id: Int): Response<ResponsePesan> =
+        serviceApiTernak.hapusSatuHewan(id)
+}
