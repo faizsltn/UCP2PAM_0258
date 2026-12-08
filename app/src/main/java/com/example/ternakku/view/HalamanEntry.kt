@@ -216,3 +216,33 @@ fun FormInputHewan(
                 )
             }
         }
+
+        // Tanggal lahir: bisa diketik, atau pilih lewat ikon kalender
+        KolomInput(
+            value = detailHewan.tanggalLahir,
+            onValueChange = { input ->
+                onValueChange(
+                    detailHewan.copy(tanggalLahir = input.filter { it.isDigit() || it == '-' }.take(10))
+                )
+            },
+            label = "Tanggal Lahir*",
+            placeholder = "YYYY-MM-DD",
+            keyboardType = KeyboardType.Number,
+            trailingIcon = {
+                IconButton(onClick = { tampilKalender = true }) {
+                    Icon(
+                        imageVector = Icons.Default.DateRange,
+                        contentDescription = "Pilih dari kalender",
+                        tint = HijauUtama
+                    )
+                }
+            }
+        )
+        if (detailHewan.tanggalLahir.isNotEmpty() && !tanggalLahirValid(detailHewan.tanggalLahir)) {
+            Text(
+                text = "Format tanggal: YYYY-MM-DD",
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(start = 8.dp)
+            )
+        }
