@@ -256,3 +256,27 @@ fun KolomCari(
         modifier = modifier.fillMaxWidth()
     )
 }
+
+/* ============ Menentukan tampilan sesuai status ============ */
+@Composable
+fun HomeStatus(
+    homeUiState: StatusUiHewan,
+    hewanTampil: List<DataHewan>,
+    kataKunci: String,
+    retryAction: () -> Unit,
+    onDetailClick: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    when (homeUiState) {
+        is StatusUiHewan.Loading -> TampilanLoading(modifier)
+        is StatusUiHewan.Success -> DaftarHewan(
+            hewan = hewanTampil,                 // hasil pencarian
+            semuaHewan = homeUiState.hewan,      // untuk kartu ringkasan
+            kataKunci = kataKunci,
+            onDetailClick = onDetailClick,
+            modifier = modifier
+        )
+        is StatusUiHewan.Error -> TampilanError(retryAction, modifier)
+        is StatusUiHewan.SesiHabis -> TampilanLoading(modifier)
+    }
+}
