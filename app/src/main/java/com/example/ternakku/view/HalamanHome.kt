@@ -443,3 +443,24 @@ fun KartuRingkasan(hewan: List<DataHewan>, modifier: Modifier = Modifier) {
         }
     }
 }
+
+@Composable
+fun InfoKecil(label: String, nilai: Int) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = CoklatTua
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = "$nilai",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = HijauTua,
+            modifier = Modifier
+                .background(Color.White, RoundedCornerShape(50))
+                .padding(horizontal = 16.dp, vertical = 4.dp)
+        )
+    }
+}
