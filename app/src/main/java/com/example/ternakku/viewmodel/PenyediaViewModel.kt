@@ -9,3 +9,24 @@ import com.example.ternakku.repositori.AplikasiTernak
 
 fun CreationExtras.aplikasiTernak(): AplikasiTernak =
     (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as AplikasiTernak)
+
+object PenyediaViewModel {
+    val Factory = viewModelFactory {
+        initializer { LoginViewModel(aplikasiTernak().container.repositoryTernak) }
+        initializer { RegisterViewModel(aplikasiTernak().container.repositoryTernak) }
+        initializer { HomeViewModel(aplikasiTernak().container.repositoryTernak) }
+        initializer { EntryViewModel(aplikasiTernak().container.repositoryTernak) }
+        initializer {
+            DetailViewModel(
+                this.createSavedStateHandle(),
+                aplikasiTernak().container.repositoryTernak
+            )
+        }
+        initializer {
+            EditViewModel(
+                this.createSavedStateHandle(),
+                aplikasiTernak().container.repositoryTernak
+            )
+        }
+    }
+}
