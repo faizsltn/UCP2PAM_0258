@@ -219,3 +219,40 @@ fun BarSapaan(
         }
     }
 }
+
+/* ============ KOLOM PENCARIAN ============ */
+@Composable
+fun KolomCari(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val focusManager = LocalFocusManager.current
+
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = { Text("Cari nama atau jenis hewan...") },
+        leadingIcon = {
+            Icon(Icons.Default.Search, contentDescription = null, tint = HijauUtama)
+        },
+        trailingIcon = {
+            if (value.isNotEmpty()) {
+                IconButton(onClick = { onValueChange("") }) {
+                    Icon(Icons.Default.Clear, contentDescription = "Hapus pencarian", tint = TeksAbu)
+                }
+            }
+        },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+        shape = RoundedCornerShape(50),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = HijauUtama,
+            unfocusedBorderColor = GarisLembut,
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White
+        ),
+        modifier = modifier.fillMaxWidth()
+    )
+}
